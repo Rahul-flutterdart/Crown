@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import {
 		ArrowRight,
@@ -274,7 +275,7 @@
 					<button type="button" onclick={resetForm} class="btn-outline-dark">
 						Submit Another RFQ
 					</button>
-					<a href="/products/dehydrated-onion-flakes" class="btn-primary">
+					<a href="{base}/products/dehydrated-onion-flakes" class="btn-primary">
 						Back to Product Details
 					</a>
 				</div>

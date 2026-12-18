@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import {
 		ArrowLeft,
 		ArrowRight,
@@ -47,9 +48,9 @@
 <!-- Breadcrumb Bar -->
 <div class="border-b border-border bg-white">
 	<div class="container-site flex h-12 items-center gap-2 text-xs text-charcoal-muted">
-		<a href="/" class="hover:text-forest">Home</a>
+		<a href="{base}/" class="hover:text-forest">Home</a>
 		<span>/</span>
-		<a href="/products" class="hover:text-forest">Products</a>
+		<a href="{base}/products" class="hover:text-forest">Products</a>
 		<span>/</span>
 		<span class="font-medium text-forest-deep">{product.name}</span>
 	</div>
@@ -59,7 +60,7 @@
 <section class="bg-ivory py-12 lg:py-20">
 	<div class="container-site">
 		<a
-			href="/products"
+			href="{base}/products"
 			class="inline-flex items-center gap-1.5 text-xs font-medium text-charcoal-muted hover:text-forest"
 		>
 			<ArrowLeft class="h-3.5 w-3.5" />
@@ -71,7 +72,7 @@
 			<div class="lg:col-span-6">
 				<div class="aspect-[4/3] overflow-hidden rounded-[3px] border border-border bg-white">
 					<img
-						src={activeImage.src}
+						src="{base}{activeImage.src}"
 						alt={activeImage.alt}
 						class="h-full w-full object-cover transition-opacity duration-300"
 					/>
@@ -90,7 +91,7 @@
 								: 'border-border opacity-75 hover:opacity-100'}"
 							aria-label="View image {idx + 1}: {image.alt}"
 						>
-							<img src={image.src} alt={image.alt} class="h-full w-full object-cover" />
+							<img src="{base}{image.src}" alt={image.alt} class="h-full w-full object-cover" />
 						</button>
 					{/each}
 				</div>
@@ -139,11 +140,11 @@
 				</div>
 
 				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
-					<a href="/request-a-quote?product={product.slug}" class="btn-primary">
+					<a href="{base}/request-a-quote?product={product.slug}" class="btn-primary">
 						Request Specifications &amp; Quote
 						<ArrowRight class="h-4 w-4" />
 					</a>
-					<a href="/request-a-quote?product={product.slug}&type=sample" class="btn-outline-dark">
+					<a href="{base}/request-a-quote?product={product.slug}&type=sample" class="btn-outline-dark">
 						Request Test Sample
 					</a>
 				</div>
@@ -197,7 +198,7 @@
 						</p>
 					</div>
 					<a
-						href="/request-a-quote?product={product.slug}&form={encodeURIComponent(form.name)}"
+						href="{base}/request-a-quote?product={product.slug}&form={encodeURIComponent(form.name)}"
 						class="mt-5 inline-flex items-center gap-1 text-[0.72rem] font-semibold uppercase tracking-[0.08em] {form.status === 'available'
 							? 'text-gold-light hover:text-ivory'
 							: 'text-forest hover:text-gold-dark'}"
@@ -312,7 +313,7 @@
 				</ul>
 				<div class="mt-6 flex items-center gap-2 text-xs text-charcoal-muted">
 					<ShieldCheck class="h-4 w-4 text-gold-dark" />
-					<a href="/quality" class="underline underline-offset-4 hover:text-forest">
+					<a href="{base}/quality" class="underline underline-offset-4 hover:text-forest">
 						Review our quality assurance workflow
 					</a>
 				</div>

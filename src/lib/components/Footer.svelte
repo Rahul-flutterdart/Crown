@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { Mail, MapPin, Phone, Linkedin, ArrowUpRight } from 'lucide-svelte';
 	import BrandLogo from './BrandLogo.svelte';
 	import { COMPANY } from '$lib/data/company';
@@ -29,7 +30,7 @@
 						<Linkedin class="h-4 w-4" />
 					</a>
 					<a
-						href="/request-a-quote"
+						href="{base}/request-a-quote"
 						class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] uppercase text-gold-light hover:text-ivory"
 					>
 						Start an RFQ
@@ -44,14 +45,14 @@
 					Company
 				</h3>
 				<ul class="mt-5 space-y-3 text-sm text-ivory/75">
-					<li><a href="/" class="transition-colors hover:text-ivory">Home</a></li>
-					<li><a href="/about" class="transition-colors hover:text-ivory">About Us</a></li>
-					<li><a href="/quality" class="transition-colors hover:text-ivory">Quality Assurance</a></li>
-					<li><a href="/processing-packaging" class="transition-colors hover:text-ivory">Processing &amp; Packaging</a></li>
-					<li><a href="/export-markets" class="transition-colors hover:text-ivory">Export Markets</a></li>
-					<li><a href="/logistics" class="transition-colors hover:text-ivory">Logistics &amp; Supply Chain</a></li>
-					<li><a href="/sustainability" class="transition-colors hover:text-ivory">Sustainability</a></li>
-					<li><a href="/insights" class="transition-colors hover:text-ivory">Insights</a></li>
+					<li><a href="{base}/" class="transition-colors hover:text-ivory">Home</a></li>
+					<li><a href="{base}/about" class="transition-colors hover:text-ivory">About Us</a></li>
+					<li><a href="{base}/quality" class="transition-colors hover:text-ivory">Quality Assurance</a></li>
+					<li><a href="{base}/processing-packaging" class="transition-colors hover:text-ivory">Processing &amp; Packaging</a></li>
+					<li><a href="{base}/export-markets" class="transition-colors hover:text-ivory">Export Markets</a></li>
+					<li><a href="{base}/logistics" class="transition-colors hover:text-ivory">Logistics &amp; Supply Chain</a></li>
+					<li><a href="{base}/sustainability" class="transition-colors hover:text-ivory">Sustainability</a></li>
+					<li><a href="{base}/insights" class="transition-colors hover:text-ivory">Insights</a></li>
 				</ul>
 			</div>
 
@@ -64,7 +65,7 @@
 					{#each PRODUCT_CATEGORIES as cat}
 						<li class="flex items-center gap-2">
 							<a
-								href={cat.status === 'active' ? '/products/dehydrated-onion-flakes' : '/products'}
+								href={cat.status === 'active' ? `${base}/products/dehydrated-onion-flakes` : `${base}/products`}
 								class="transition-colors hover:text-ivory"
 							>
 								{cat.name}
@@ -113,7 +114,7 @@
 					</li>
 				</ul>
 				<div class="mt-6">
-					<a href="/contact" class="btn-outline-light !px-4 !py-2 !text-xs">
+					<a href="{base}/contact" class="btn-outline-light !px-4 !py-2 !text-xs">
 						Contact Our Team
 					</a>
 				</div>
@@ -126,9 +127,9 @@
 		>
 			<p>© {year} {COMPANY.name}. All rights reserved. Origin: India.</p>
 			<div class="flex flex-wrap items-center gap-6">
-				<a href="/privacy-policy" class="transition-colors hover:text-ivory">Privacy Policy</a>
-				<a href="/terms" class="transition-colors hover:text-ivory">Terms &amp; Conditions</a>
-				<a href="/request-a-quote" class="transition-colors hover:text-gold-light">Request a Quote</a>
+				<a href="{base}/privacy-policy" class="transition-colors hover:text-ivory">Privacy Policy</a>
+				<a href="{base}/terms" class="transition-colors hover:text-ivory">Terms &amp; Conditions</a>
+				<a href="{base}/request-a-quote" class="transition-colors hover:text-gold-light">Request a Quote</a>
 			</div>
 		</div>
 	</div>

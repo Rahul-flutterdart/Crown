@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { ArrowRight, Search } from 'lucide-svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { COMPANY } from '$lib/data/company';
@@ -75,9 +76,9 @@
 			<div class="mt-10 grid gap-8 md:grid-cols-2">
 				{#each filteredPosts as post}
 					<article class="group flex flex-col overflow-hidden rounded-[3px] border border-border bg-white transition-shadow hover:shadow-[var(--shadow-subtle)]">
-						<a href="/insights/{post.slug}" class="aspect-[16/10] overflow-hidden bg-ivory-dark">
+						<a href="{base}/insights/{post.slug}" class="aspect-[16/10] overflow-hidden bg-ivory-dark">
 							<img
-								src={post.image}
+								src="{base}{post.image}"
 								alt={post.imageAlt}
 								class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
 								loading="lazy"
@@ -98,7 +99,7 @@
 								</div>
 
 								<h2 class="mt-3 font-display text-2xl leading-snug font-medium text-forest-deep sm:text-[1.75rem]">
-									<a href="/insights/{post.slug}" class="hover:text-forest">
+									<a href="{base}/insights/{post.slug}" class="hover:text-forest">
 										{post.title}
 									</a>
 								</h2>
@@ -108,7 +109,7 @@
 							</div>
 
 							<a
-								href="/insights/{post.slug}"
+								href="{base}/insights/{post.slug}"
 								class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-forest hover:text-gold-dark"
 							>
 								Read Article

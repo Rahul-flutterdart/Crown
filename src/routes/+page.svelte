@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import {
 		ArrowRight,
 		ArrowUpRight,
@@ -49,7 +50,7 @@
 <!-- SECTION A: CINEMATIC HERO -->
 <section class="relative overflow-hidden bg-forest-deep text-ivory">
 	<img
-		src="/images/hero-export.jpg"
+		src="{base}/images/hero-export.jpg"
 		alt="Golden-hour Indian agricultural onion farmland representing quality sourcing at origin"
 		class="absolute inset-0 h-full w-full object-cover object-center opacity-55"
 	/>
@@ -79,11 +80,11 @@
 			</p>
 
 			<div class="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center animate-fade-up delay-300">
-				<a href="/products" class="btn-gold">
+				<a href="{base}/products" class="btn-gold">
 					Explore Our Products
 					<ArrowRight class="h-4 w-4" />
 				</a>
-				<a href="/request-a-quote" class="btn-outline-light">
+				<a href="{base}/request-a-quote" class="btn-outline-light">
 					Request a Quote
 				</a>
 			</div>
@@ -154,7 +155,7 @@
 				</div>
 
 				<div class="mt-9">
-					<a href="/about" class="btn-outline-dark">
+					<a href="{base}/about" class="btn-outline-dark">
 						About Crown &amp; Crop
 						<ArrowRight class="h-4 w-4" />
 					</a>
@@ -165,7 +166,7 @@
 				<div class="relative">
 					<div class="aspect-[4/3] overflow-hidden rounded-[3px] border border-border bg-white shadow-[0_24px_60px_-28px_rgba(21,61,43,0.22)]">
 						<img
-							src="/images/indian-farmland.jpg"
+							src="{base}/images/indian-farmland.jpg"
 							alt="Fertile Indian farmland growing onions in neat rows under golden sunlight"
 							class="h-full w-full object-cover"
 							loading="lazy"
@@ -194,7 +195,7 @@
 				title="Our Flagship Ingredient: Dehydrated Onion Flakes."
 				description="We are launching with a single, sharply focused product line to uphold spec alignment, responsive service, and reliable bulk execution — expanding our catalogue progressively based on buyer demand."
 			/>
-			<a href="/products/{flagship.slug}" class="btn-primary shrink-0">
+			<a href="{base}/products/{flagship.slug}" class="btn-primary shrink-0">
 				View Full Specifications
 				<ArrowRight class="h-4 w-4" />
 			</a>
@@ -203,7 +204,7 @@
 		<div class="mt-12 grid overflow-hidden rounded-[3px] border border-border bg-ivory lg:grid-cols-12">
 			<div class="relative aspect-[4/3] lg:col-span-6 lg:aspect-auto">
 				<img
-					src={flagship.heroImage}
+					src="{base}{flagship.heroImage}"
 					alt={flagship.gallery[0].alt}
 					class="h-full w-full object-cover"
 					loading="lazy"
@@ -270,10 +271,10 @@
 				</div>
 
 				<div class="mt-8 flex flex-wrap items-center gap-3 pt-2">
-					<a href="/request-a-quote?product={flagship.slug}" class="btn-primary">
+					<a href="{base}/request-a-quote?product={flagship.slug}" class="btn-primary">
 						Request Specifications &amp; Quote
 					</a>
-					<a href="/products/{flagship.slug}" class="btn-outline-dark">
+					<a href="{base}/products/{flagship.slug}" class="btn-outline-dark">
 						Product Details
 					</a>
 				</div>
@@ -332,7 +333,7 @@
 					<div class="mt-7 border-t pt-4 {category.status === 'active' ? 'border-ivory/15' : 'border-border'}">
 						{#if category.status === 'active'}
 							<a
-								href="/products/dehydrated-onion-flakes"
+								href="{base}/products/dehydrated-onion-flakes"
 								class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.1em] uppercase text-gold-light hover:text-ivory"
 							>
 								Explore Dehydrated Onion Flakes
@@ -340,7 +341,7 @@
 							</a>
 						{:else}
 							<a
-								href="/request-a-quote?inquiry=future-sourcing"
+								href="{base}/request-a-quote?inquiry=future-sourcing"
 								class="inline-flex items-center gap-1.5 text-xs font-medium text-charcoal-muted hover:text-forest"
 							>
 								Register future interest
@@ -420,7 +421,7 @@
 		</div>
 
 		<div class="mt-12 text-center">
-			<a href="/logistics" class="btn-outline-dark">
+			<a href="{base}/logistics" class="btn-outline-dark">
 				Explore Logistics &amp; Documentation
 				<ArrowRight class="h-4 w-4" />
 			</a>
@@ -438,7 +439,7 @@
 				description="From India to high-demand food-service and manufacturing corridors worldwide. Regions shown below represent our target export markets — not claims of existing export volumes or client lists."
 				tone="light"
 			/>
-			<a href="/export-markets" class="btn-outline-light shrink-0">
+			<a href="{base}/export-markets" class="btn-outline-light shrink-0">
 				View Market Details
 				<ArrowRight class="h-4 w-4" />
 			</a>
@@ -455,7 +456,7 @@
 			<div class="order-2 lg:order-1 lg:col-span-5">
 				<div class="aspect-[4/3] overflow-hidden rounded-[3px] border border-border bg-ivory">
 					<img
-						src="/images/quality-inspection.jpg"
+						src="{base}/images/quality-inspection.jpg"
 						alt="Quality specialist inspecting dehydrated onion flakes on a stainless steel tray"
 						class="h-full w-full object-cover"
 						loading="lazy"
@@ -490,7 +491,7 @@
 				</ul>
 
 				<div class="mt-8">
-					<a href="/quality" class="btn-outline-dark">
+					<a href="{base}/quality" class="btn-outline-dark">
 						Read Our Quality Approach
 						<ArrowRight class="h-4 w-4" />
 					</a>
@@ -503,7 +504,7 @@
 <!-- SECTION I: BUSINESS CTA -->
 <section class="relative overflow-hidden bg-forest py-20 text-ivory lg:py-24">
 	<img
-		src="/images/global-logistics.jpg"
+		src="{base}/images/global-logistics.jpg"
 		alt="International shipping containers ready for maritime export at dusk"
 		class="absolute inset-0 h-full w-full object-cover opacity-22"
 		loading="lazy"
@@ -522,11 +523,11 @@
 				options for Dehydrated Onion Flakes.
 			</p>
 			<div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-				<a href="/request-a-quote" class="btn-gold">
+				<a href="{base}/request-a-quote" class="btn-gold">
 					Start Your Inquiry
 					<ArrowRight class="h-4 w-4" />
 				</a>
-				<a href="/contact" class="btn-outline-light">
+				<a href="{base}/contact" class="btn-outline-light">
 					Contact Our Trade Desk
 				</a>
 			</div>

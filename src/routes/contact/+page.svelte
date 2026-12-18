@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { ArrowRight, CheckCircle2, Clock, Linkedin, Mail, MapPin, Phone } from 'lucide-svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
@@ -61,7 +62,7 @@
 		</h1>
 		<p class="mt-5 max-w-2xl text-base leading-relaxed text-ivory/78">
 			For bulk pricing, product specifications, or sample requests, use our structured
-			<a href="/request-a-quote" class="text-gold-light underline underline-offset-4 hover:text-ivory">Request a Quote</a>
+			<a href="{base}/request-a-quote" class="text-gold-light underline underline-offset-4 hover:text-ivory">Request a Quote</a>
 			form. For general introductions or partnership notes, reach out below.
 		</p>
 	</div>
@@ -165,14 +166,14 @@
 								>
 									Send Another Message
 								</button>
-								<a href="/request-a-quote" class="btn-primary">Go to RFQ Form</a>
+								<a href="{base}/request-a-quote" class="btn-primary">Go to RFQ Form</a>
 							</div>
 						</div>
 					{:else}
 						<h2 class="font-display text-3xl font-medium text-forest-deep">Send a General Inquiry</h2>
 						<p class="mt-2 text-sm text-charcoal-muted">
 							Looking for a detailed quotation on Dehydrated Onion Flakes?
-							<a href="/request-a-quote" class="font-medium text-forest underline underline-offset-4">Use our RFQ form</a>.
+							<a href="{base}/request-a-quote" class="font-medium text-forest underline underline-offset-4">Use our RFQ form</a>.
 						</p>
 
 						<form onsubmit={handleSubmit} class="mt-7 space-y-5" novalidate>

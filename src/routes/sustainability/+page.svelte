@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { ArrowRight, Leaf, Package, Recycle, Sprout } from 'lucide-svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
@@ -54,7 +55,7 @@
 			<div class="lg:col-span-6">
 				<div class="aspect-[4/3] overflow-hidden rounded-[3px] border border-border bg-white">
 					<img
-						src="/images/indian-farmland.jpg"
+						src="{base}/images/indian-farmland.jpg"
 						alt="Agricultural onion crops thriving in fertile soil in western India"
 						class="h-full w-full object-cover"
 					/>
@@ -80,7 +81,7 @@
 		</div>
 
 		<div class="mt-14 text-center">
-			<a href="/request-a-quote" class="btn-primary">
+			<a href="{base}/request-a-quote" class="btn-primary">
 				Connect With Our Team
 				<ArrowRight class="h-4 w-4" />
 			</a>

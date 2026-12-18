@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { ArrowRight, CheckCircle2, Droplets, Package, Shield, ThermometerSun } from 'lucide-svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
@@ -38,7 +39,7 @@
 	<div class="container-site">
 		<div class="aspect-[16/9] max-h-[30rem] w-full overflow-hidden rounded-[3px] border border-border bg-white">
 			<img
-				src="/images/processing-facility.jpg"
+				src="{base}/images/processing-facility.jpg"
 				alt="Hygienic stainless steel dehydration trays inside a clean processing facility"
 				class="h-full w-full object-cover"
 			/>
@@ -93,7 +94,7 @@
 				</div>
 
 				<div class="mt-8">
-					<a href="/request-a-quote?product=dehydrated-onion-flakes" class="btn-primary">
+					<a href="{base}/request-a-quote?product=dehydrated-onion-flakes" class="btn-primary">
 						Discuss Packaging Requirements
 						<ArrowRight class="h-4 w-4" />
 					</a>
@@ -103,7 +104,7 @@
 			<div class="lg:col-span-6">
 				<div class="aspect-[4/3] overflow-hidden rounded-[3px] border border-border bg-ivory">
 					<img
-						src="/images/export-packaging.jpg"
+						src="{base}/images/export-packaging.jpg"
 						alt="Palletized bulk kraft paper export bags and corrugated cartons in an orderly warehouse"
 						class="h-full w-full object-cover"
 					/>

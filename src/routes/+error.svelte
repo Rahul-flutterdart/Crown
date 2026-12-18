@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { ArrowLeft } from 'lucide-svelte';
 </script>
@@ -13,11 +14,11 @@
 			{page.error?.message || 'The page you are looking for may have moved or does not exist.'}
 		</p>
 		<div class="mt-8 flex justify-center gap-3">
-			<a href="/" class="btn-primary">
+			<a href="{base}/" class="btn-primary">
 				<ArrowLeft class="h-4 w-4" />
 				Return Home
 			</a>
-			<a href="/products" class="btn-outline-dark">Explore Products</a>
+			<a href="{base}/products" class="btn-outline-dark">Explore Products</a>
 		</div>
 	</div>
 </section>

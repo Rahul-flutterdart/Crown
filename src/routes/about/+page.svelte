@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { ArrowRight, Compass, Eye, Globe2, ShieldCheck, Sprout, Target } from 'lucide-svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
@@ -79,7 +80,7 @@
 			<div class="lg:col-span-5">
 				<div class="overflow-hidden rounded-[3px] border border-border bg-white p-3 shadow-[0_24px_60px_-28px_rgba(21,61,43,0.22)]">
 					<img
-						src="/images/brand-logo-card.jpg"
+						src="{base}/images/brand-logo-card.jpg"
 						alt="Crown & Crop International embossed gold crown and wheat emblem"
 						class="h-auto w-full rounded-[2px] object-cover"
 					/>
@@ -155,7 +156,7 @@
 		</div>
 
 		<div class="mt-14 text-center">
-			<a href="/request-a-quote" class="btn-primary">
+			<a href="{base}/request-a-quote" class="btn-primary">
 				Discuss Your Sourcing Requirements
 				<ArrowRight class="h-4 w-4" />
 			</a>

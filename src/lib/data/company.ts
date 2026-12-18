@@ -12,7 +12,7 @@ export const COMPANY = {
 	linkedinUrl: 'https://www.linkedin.com',
 	officeAddress: '[Registered Office Address, Gujarat / Maharashtra, India — Editable Placeholder]',
 	workingHours: 'Monday – Saturday · 09:30 – 18:30 IST (UTC+5:30)',
-	domain: 'https://crownandcrop.com',
+	domain: 'https://rahul-flutterdart.github.io/Crown',
 	responseTarget: 'We aim to acknowledge all commercial inquiries promptly and share preliminary sourcing information once your product requirements are reviewed.'
 } as const;
 

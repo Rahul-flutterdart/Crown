@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-svelte';
 	import BrandLogo from './BrandLogo.svelte';
@@ -22,8 +23,9 @@
 	});
 
 	function isActive(href: string): boolean {
-		if (href === '/') return currentPath === '/';
-		return currentPath === href || currentPath.startsWith(href + '/');
+		const target = `${base}${href}`;
+		if (href === '/') return currentPath === (base || '/') || currentPath === `${base}/`;
+		return currentPath === target || currentPath.startsWith(`${target}/`);
 	}
 
 	function closeMenus() {
@@ -44,13 +46,13 @@
 				Indian Agricultural Products Exporter · B2B Bulk Sourcing Partner
 			</p>
 			<div class="flex items-center gap-6">
-				<a href="/processing-packaging" class="transition-colors hover:text-gold-light">
+				<a href="{base}/processing-packaging" class="transition-colors hover:text-gold-light">
 					Processing &amp; Packaging
 				</a>
-				<a href="/logistics" class="transition-colors hover:text-gold-light">
+				<a href="{base}/logistics" class="transition-colors hover:text-gold-light">
 					Logistics &amp; Documentation
 				</a>
-				<a href="/sustainability" class="transition-colors hover:text-gold-light">
+				<a href="{base}/sustainability" class="transition-colors hover:text-gold-light">
 					Sustainability
 				</a>
 			</div>
@@ -58,7 +60,7 @@
 	</div>
 
 	<div class="container-site flex h-[4.75rem] items-center justify-between gap-4">
-		<a href="/" class="shrink-0 focus:outline-none" onclick={closeMenus} aria-label="Crown & Crop International Home">
+		<a href="{base}/" class="shrink-0 focus:outline-none" onclick={closeMenus} aria-label="Crown & Crop International Home">
 			<BrandLogo variant="dark" size="sm" />
 		</a>
 
@@ -73,7 +75,7 @@
 						onmouseleave={() => (productsOpen = false)}
 					>
 						<a
-							href={item.href}
+							href="{base}{item.href}"
 							class="inline-flex items-center gap-1 px-3 py-2 text-[0.84rem] font-medium transition-colors {isActive(item.href)
 								? 'text-forest'
 								: 'text-charcoal/80 hover:text-forest'}"
@@ -100,7 +102,7 @@
 										<p class="eyebrow-plain text-[0.65rem] text-gold-dark">Active Export Line</p>
 										{#each activeProducts as product}
 											<a
-												href="/products/{product.slug}"
+												href="{base}/products/{product.slug}"
 												onclick={closeMenus}
 												class="mt-3 block rounded-[2px] border border-border/80 bg-ivory/60 p-3.5 transition-colors hover:border-gold hover:bg-ivory"
 											>
@@ -117,7 +119,7 @@
 										{/each}
 
 										<a
-											href="/products"
+											href="{base}/products"
 											onclick={closeMenus}
 											class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.06em] uppercase text-forest hover:text-gold-dark"
 										>
@@ -143,7 +145,7 @@
 					</div>
 				{:else}
 					<a
-						href={item.href}
+						href="{base}{item.href}"
 						class="relative px-3 py-2 text-[0.84rem] font-medium transition-colors {isActive(item.href)
 							? 'text-forest'
 							: 'text-charcoal/80 hover:text-forest'}"
@@ -158,7 +160,7 @@
 		</nav>
 
 		<div class="flex items-center gap-3">
-			<a href="/request-a-quote" class="btn-primary hidden !px-5 !py-2.5 !text-[0.82rem] sm:inline-flex">
+			<a href="{base}/request-a-quote" class="btn-primary hidden !px-5 !py-2.5 !text-[0.82rem] sm:inline-flex">
 				Request a Quote
 			</a>
 
@@ -185,7 +187,7 @@
 				<nav class="flex flex-col divide-y divide-border/70" aria-label="Mobile navigation">
 					{#each NAV_LINKS as item}
 						<a
-							href={item.href}
+							href="{base}{item.href}"
 							onclick={closeMenus}
 							class="flex items-center justify-between py-3.5 text-[0.95rem] font-medium {isActive(item.href)
 								? 'text-forest'
@@ -197,19 +199,19 @@
 							{/if}
 						</a>
 					{/each}
-					<a href="/processing-packaging" onclick={closeMenus} class="py-3 text-sm text-charcoal-muted">
+					<a href="{base}/processing-packaging" onclick={closeMenus} class="py-3 text-sm text-charcoal-muted">
 						Processing &amp; Packaging
 					</a>
-					<a href="/logistics" onclick={closeMenus} class="py-3 text-sm text-charcoal-muted">
+					<a href="{base}/logistics" onclick={closeMenus} class="py-3 text-sm text-charcoal-muted">
 						Logistics &amp; Supply Chain
 					</a>
-					<a href="/sustainability" onclick={closeMenus} class="py-3 text-sm text-charcoal-muted">
+					<a href="{base}/sustainability" onclick={closeMenus} class="py-3 text-sm text-charcoal-muted">
 						Sustainability
 					</a>
 				</nav>
 
 				<div class="mt-5 pt-4 border-t border-border">
-					<a href="/request-a-quote" onclick={closeMenus} class="btn-primary w-full">
+					<a href="{base}/request-a-quote" onclick={closeMenus} class="btn-primary w-full">
 						Request a Quote
 					</a>
 				</div>

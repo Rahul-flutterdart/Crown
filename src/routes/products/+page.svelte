@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { ArrowRight, Clock, Layers } from 'lucide-svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
@@ -74,7 +75,7 @@
 				>
 					<div class="relative aspect-[4/3] lg:col-span-5 lg:aspect-auto">
 						<img
-							src={product.heroImage}
+							src="{base}{product.heroImage}"
 							alt={product.gallery[0].alt}
 							class="h-full w-full object-cover"
 						/>
@@ -120,11 +121,11 @@
 						</div>
 
 						<div class="mt-8 flex flex-wrap items-center gap-3">
-							<a href="/products/{product.slug}" class="btn-primary">
+							<a href="{base}/products/{product.slug}" class="btn-primary">
 								View Product Details
 								<ArrowRight class="h-4 w-4" />
 							</a>
-							<a href="/request-a-quote?product={product.slug}" class="btn-outline-dark">
+							<a href="{base}/request-a-quote?product={product.slug}" class="btn-outline-dark">
 								Request Specifications
 							</a>
 						</div>
@@ -166,7 +167,7 @@
 					Send us your target specification and volume — we evaluate custom expansion requests carefully.
 				</p>
 			</div>
-			<a href="/request-a-quote?inquiry=future-sourcing" class="btn-outline-dark mt-4 shrink-0 sm:mt-0">
+			<a href="{base}/request-a-quote?inquiry=future-sourcing" class="btn-outline-dark mt-4 shrink-0 sm:mt-0">
 				Submit Custom Inquiry
 			</a>
 		</div>

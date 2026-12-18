@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { ArrowRight, Globe2, MapPin } from 'lucide-svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
@@ -67,7 +68,7 @@
 					</div>
 
 					<a
-						href="/request-a-quote?product=dehydrated-onion-flakes"
+						href="{base}/request-a-quote?product=dehydrated-onion-flakes"
 						class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-forest hover:text-gold-dark"
 					>
 						Inquire for {region.name}

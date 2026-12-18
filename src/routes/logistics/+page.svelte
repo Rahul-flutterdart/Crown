@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import {
 		Anchor,
 		ArrowRight,
@@ -85,7 +86,7 @@
 	<div class="container-site">
 		<div class="aspect-[21/9] w-full overflow-hidden rounded-[3px] border border-border">
 			<img
-				src="/images/global-logistics.jpg"
+				src="{base}/images/global-logistics.jpg"
 				alt="International container port showing organized freight readiness"
 				class="h-full w-full object-cover"
 				loading="lazy"
@@ -128,7 +129,7 @@
 				</div>
 
 				<div class="mt-8">
-					<a href="/request-a-quote" class="btn-primary">
+					<a href="{base}/request-a-quote" class="btn-primary">
 						Request a Logistics &amp; Trade Quote
 						<ArrowRight class="h-4 w-4" />
 					</a>

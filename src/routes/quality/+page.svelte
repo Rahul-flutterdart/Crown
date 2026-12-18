@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import {
 		AlertCircle,
 		ArrowRight,
@@ -102,7 +103,7 @@
 			<div class="lg:col-span-6">
 				<div class="aspect-[4/3] overflow-hidden rounded-[3px] border border-border bg-white">
 					<img
-						src="/images/quality-inspection.jpg"
+						src="{base}/images/quality-inspection.jpg"
 						alt="Inspector examining dehydrated onion flakes on a stainless steel tray"
 						class="h-full w-full object-cover"
 					/>
@@ -193,11 +194,11 @@
 				</div>
 
 				<div class="mt-7 flex flex-wrap gap-3">
-					<a href="/request-a-quote?product=dehydrated-onion-flakes&type=sample" class="btn-primary">
+					<a href="{base}/request-a-quote?product=dehydrated-onion-flakes&type=sample" class="btn-primary">
 						Request Evaluation Sample
 						<ArrowRight class="h-4 w-4" />
 					</a>
-					<a href="/products/dehydrated-onion-flakes" class="btn-outline-dark">
+					<a href="{base}/products/dehydrated-onion-flakes" class="btn-outline-dark">
 						View Specification Sheet
 					</a>
 				</div>
