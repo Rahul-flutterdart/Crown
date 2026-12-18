@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+	/* Crown & Crop International Design Palette */
+	--color-forest: #153d2b;
+	--color-forest-deep: #0f2c1f;
+	--color-forest-light: #1f533c;
+	--color-charcoal: #1d2923;
+	--color-charcoal-muted: #4a5750;
+	--color-ivory: #f7f6f0;
+	--color-ivory-dark: #edeae0;
+	--color-gold: #c6a15b;
+	--color-gold-light: #d7ba7d;
+	--color-gold-dark: #a6823d;
+	--color-sage: #a6b89f;
+	--color-sage-light: #dce4d8;
+	--color-border: #e2dfd5;
+
+	/* Typography */
+	--font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	--font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+	/* Spacing / Radii / Elevation */
+	--shadow-subtle: 0 4px 24px -8px rgba(21, 61, 43, 0.08);
+	--shadow-elevated: 0 20px 50px -20px rgba(15, 44, 31, 0.16);
+}
+
+@layer base {
+	html {
+		font-family: var(--font-sans);
+		background-color: var(--color-ivory);
+		color: var(--color-charcoal);
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	h1, h2, h3, h4, .font-display {
+		font-family: var(--font-serif);
+		letter-spacing: -0.015em;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-gold);
+		outline-offset: 2px;
+	}
+}
+
+/* Custom utility classes for editorial polish */
+.container-site {
+	width: 100%;
+	max-width: 80rem;
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+	.container-site {
+		padding-inline: 2rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	.container-site {
+		padding-inline: 3rem;
+	}
+}
+
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.eyebrow::before {
+	content: "";
+	display: inline-block;
+	width: 1.75rem;
+	height: 1px;
+	background-color: var(--color-gold);
+}
+
+.eyebrow-plain {
+	display: inline-block;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.btn-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background-color: var(--color-forest);
+	color: var(--color-ivory);
+	padding: 0.85rem 1.75rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	border-radius: 2px;
+	border: 1px solid var(--color-forest);
+	transition: background-color 220ms ease, transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+	cursor: pointer;
+}
+
+.btn-primary:hover {
+	background-color: var(--color-forest-deep);
+	border-color: var(--color-forest-deep);
+	box-shadow: 0 8px 24px -10px rgba(21, 61, 43, 0.4);
+}
+
+.btn-gold {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background-color: var(--color-gold);
+	color: var(--color-forest-deep);
+	padding: 0.85rem 1.75rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	border-radius: 2px;
+	border: 1px solid var(--color-gold);
+	transition: background-color 220ms ease, transform 220ms ease, border-color 220ms ease;
+	cursor: pointer;
+}
+
+.btn-gold:hover {
+	background-color: var(--color-gold-light);
+	border-color: var(--color-gold-light);
+}
+
+.btn-outline-light {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background-color: transparent;
+	color: var(--color-ivory);
+	padding: 0.85rem 1.75rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	border-radius: 2px;
+	border: 1px solid rgba(247, 246, 240, 0.42);
+	transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+	cursor: pointer;
+}
+
+.btn-outline-light:hover {
+	background-color: rgba(247, 246, 240, 0.1);
+	border-color: var(--color-ivory);
+}
+
+.btn-outline-dark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background-color: transparent;
+	color: var(--color-forest);
+	padding: 0.85rem 1.75rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	border-radius: 2px;
+	border: 1px solid rgba(21, 61, 43, 0.28);
+	transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+	cursor: pointer;
+}
+
+.btn-outline-dark:hover {
+	background-color: var(--color-forest);
+	border-color: var(--color-forest);
+	color: var(--color-ivory);
+}
+
+/* Subtle reveal animation */
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-up {
+	animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
